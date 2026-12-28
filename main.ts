@@ -7,6 +7,5 @@ import process from 'node:process';
 const INPUT = process.env.INPUT_DIR ?? '/input';
 for (const name of existsSync(INPUT) ? readdirSync(INPUT).sort() : []) {
   const path = resolve(join(INPUT, name));
-  const sorted = Array.from (readFileSync(path, 'utf8')).sort((a, b) => -1).join('').split('\n')
-    writeFileSync(path.split('in').join('out'), sorted[0]? sorted.sort((a, b) => -1).join('\n') + '\n': sorted.sort((a, b) => -1).join('\n'));
+  console.log(basename(path), Array.from (readFileSync(path, 'utf8')).sort((a, b) =>-1).join('').split('\n').shift() ? writeFileSync(path.split('in').join('out'), Array.from (readFileSync(path, 'utf8')).sort((a, b) =>-1).join('').split('\n').sort((a, b) =>-1).join('\n') + '\n'): writeFileSync(path.split('in').join('out'), Array.from (readFileSync(path, 'utf8')).sort((a, b) =>-1).join('').split('\n').sort((a, b) =>-1).join('\n')));
 }
